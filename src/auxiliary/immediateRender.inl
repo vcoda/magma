@@ -101,6 +101,7 @@ inline void ImmediateRender::setViewProjTransform(const float matrix[4][4]) noex
 
 inline void ImmediateRender::normal(float x, float y, float z) noexcept
 {
+    MAGMA_ASSERT(v);
     v->normalPSize.v[0] = x;
     v->normalPSize.v[1] = y;
     v->normalPSize.v[2] = z;
@@ -113,6 +114,7 @@ inline void ImmediateRender::normal(const float n[3]) noexcept
 
 inline void ImmediateRender::color(float r, float g, float b, float a /* 1 */) noexcept
 {
+    MAGMA_ASSERT(v);
     v->color.v[0] = r;
     v->color.v[1] = g;
     v->color.v[2] = b;
@@ -136,6 +138,7 @@ inline void ImmediateRender::color(const uint8_t c[4]) noexcept
 
 inline void ImmediateRender::texCoord(float s, float t) noexcept
 {
+    MAGMA_ASSERT(v);
     v->texCoord.v[0] = s;
     v->texCoord.v[1] = t;
 }
@@ -169,11 +172,12 @@ inline void ImmediateRender::vertex(float x, float y, float z /* 0 */, float w /
     MAGMA_ASSERT(vertexCount < maxVertexCount);
     if (insidePrimitive && vertexCount < maxVertexCount)
     {
+        MAGMA_ASSERT(v);
         v->position.v[0] = x;
         v->position.v[1] = y;
         v->position.v[2] = z;
         v->position.v[3] = w;
-        // Propagate v state to the next vertex
+        // Propagate state to the next vertex
         const Vertex *last = v;
         *++v = *last;
         ++primitives.back().vertexCount;
