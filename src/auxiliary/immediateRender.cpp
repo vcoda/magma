@@ -136,9 +136,19 @@ bool ImmediateRender::endPrimitive(bool loop /* false */) noexcept
     if (!insidePrimitive)
         return false;
     if (loop && (primitives.back().vertexCount > 0))
-    {   // Copy first to last
-        const Vertex *first = v - primitives.back().vertexCount;
-        *v++ = *first;
+    {
+        MAGMA_ASSERT(vertexCount < maxVertexCount);
+        if (vertexCount >= maxVertexCount)
+        {
+            insidePrimitive = false;
+            return false;
+        }
+        // Propagate state to the next vertex
+        Vertex *last = v;
+        *++v = *last;
+        // Copy first to last
+        const Vertex *first = last - primitives.back().vertexCount;
+        *last = *first;
         ++primitives.back().vertexCount;
         ++vertexCount;
     }
