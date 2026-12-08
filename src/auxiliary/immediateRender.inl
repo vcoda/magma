@@ -65,7 +65,9 @@ inline bool ImmediateRender::setLineWidth(float width) noexcept
 inline void ImmediateRender::setLineStippleFactor(uint32_t stippleFactor) noexcept
 {
     MAGMA_ASSERT(!insidePrimitive);
-    lineStippleFactor = stippleFactor;
+    MAGMA_ASSERT(stippleFactor >= 1);
+    MAGMA_ASSERT(stippleFactor <= 256);
+    lineStippleFactor = std::clamp(stippleFactor, 1u, 256u);
 }
 
 inline void ImmediateRender::setLineStipplePattern(uint16_t stipplePattern) noexcept
@@ -186,7 +188,8 @@ inline void ImmediateRender::vertex(const float v[4]) noexcept
 
 inline float ImmediateRender::alignByGranularity(float value, float minRange, float granularity) const noexcept
 {
-    MAGMA_ASSERT(granularity > 0.f);
+    if (granularity <= 0.f)
+        return value;
     const float steps = (value - minRange) / granularity;
     const float roundedSteps = roundf(steps);
     const bool aligned = fabsf(steps - roundedSteps) < 1e-6f;
