@@ -46,14 +46,19 @@ inline void ImmediateRender::setColorBlendState(const ColorBlendState& state) no
 
 inline bool ImmediateRender::setLineWidth(float width) noexcept
 {
-    MAGMA_ASSERT(wideLinesEnabled);
-    if (!wideLinesEnabled)
-        return false;
     MAGMA_ASSERT(!insidePrimitive);
-    MAGMA_ASSERT(width >= lineWidthRange[0]);
-    MAGMA_ASSERT(width <= lineWidthRange[1]);
-    width = alignByGranularity(width, lineWidthRange[0], lineWidthGranularity);
-    lineWidth = std::clamp(width, lineWidthRange[0], lineWidthRange[1]);
+    if (1.f == width)
+        lineWidth = 1.f;
+    else
+    {
+        MAGMA_ASSERT(wideLinesEnabled);
+        if (!wideLinesEnabled)
+            return false;
+        MAGMA_ASSERT(width >= lineWidthRange[0]);
+        MAGMA_ASSERT(width <= lineWidthRange[1]);
+        width = alignByGranularity(width, lineWidthRange[0], lineWidthGranularity);
+        lineWidth = std::clamp(width, lineWidthRange[0], lineWidthRange[1]);
+    }
     return true;
 }
 
@@ -140,13 +145,19 @@ inline void ImmediateRender::texCoord(const float uv[2]) noexcept
 
 inline bool ImmediateRender::pointSize(float size) noexcept
 {
-    MAGMA_ASSERT(largePointsEnabled);
-    if (!largePointsEnabled)
-        return false;
-    MAGMA_ASSERT(size >= pointSizeRange[0]);
-    MAGMA_ASSERT(size <= pointSizeRange[1]);
-    size = alignByGranularity(size, pointSizeRange[0], pointSizeGranularity);
-    v->normalPSize.v[3] = std::clamp(size, pointSizeRange[0], pointSizeRange[1]);
+    MAGMA_ASSERT(v);
+    if (1.f == size)
+        v->normalPSize.v[3] = 1.f;
+    else
+    {
+        MAGMA_ASSERT(largePointsEnabled);
+        if (!largePointsEnabled)
+            return false;
+        MAGMA_ASSERT(size >= pointSizeRange[0]);
+        MAGMA_ASSERT(size <= pointSizeRange[1]);
+        size = alignByGranularity(size, pointSizeRange[0], pointSizeGranularity);
+        v->normalPSize.v[3] = std::clamp(size, pointSizeRange[0], pointSizeRange[1]);
+    }
     return true;
 }
 
