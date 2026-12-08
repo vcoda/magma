@@ -70,7 +70,7 @@ ImmediateRender::ImmediateRender(const uint32_t maxVertexCount, std::unique_ptr<
     lineWidthGranularity = limits.lineWidthGranularity;
     const std::unique_ptr<DeviceFeatures>& features = device->getPhysicalDevice()->features();
     const bool stagedPool = features->supportsDeviceLocalHostVisibleMemory();
-    vertexBuffer = std::make_unique<DynamicVertexBuffer>(device, maxVertexCount * sizeof(Vertex), stagedPool, allocator);
+    vertexBuffer = std::make_unique<DynamicVertexBuffer>(device, (maxVertexCount + 1) * sizeof(Vertex), stagedPool, allocator);
     if (!sharedLayout)
     {   // If layout hasn't been specified, create a default one
         constexpr push::VertexConstantRange<PushConstants> pushConstantRange;
