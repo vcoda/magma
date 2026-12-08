@@ -118,7 +118,7 @@ namespace magma
             MultisampleState multisampleState;
             DepthStencilState depthStencilState;
             MultiColorBlendState colorBlendState;
-            VkBool32 stippledLineState;
+            VkBool32 stippledLineState = VK_FALSE;
             float lineWidth = 1.f;
             uint32_t lineStippleFactor = 1;
             uint16_t lineStipplePattern = 0b1111111111111111;

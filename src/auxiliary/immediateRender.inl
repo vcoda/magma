@@ -21,6 +21,8 @@ inline void ImmediateRender::setRasterizationState(const RasterizationState& sta
         VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO_EXT);
     if (lineRasterizationInfo)
         stippledLineState = lineRasterizationInfo->stippledLineEnable;
+    else
+        stippledLineState = VK_FALSE;
 #endif // VK_EXT_line_rasterization
 }
 
