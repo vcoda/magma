@@ -186,7 +186,7 @@ bool ImmediateRender::commitPrimitives(lent_ptr<CommandBuffer> cmdBuffer,
         if (wideLinesEnabled && !primitive.wideLineState)
             cmdBuffer->setLineWidth(primitive.lineWidth);
     #ifdef VK_EXT_line_rasterization
-        if (stippledLinesEnabled && !primitive.stippledLineState)
+        if (stippledLinesEnabled && primitive.stippledLineState)
             cmdBuffer->setLineStipple(primitive.lineStippleFactor, primitive.lineStipplePattern);
     #endif // VK_EXT_line_rasterization
         memcpy(pushConstants.world, primitive.world, sizeof(primitive.world));
@@ -246,7 +246,7 @@ std::shared_ptr<GraphicsPipeline> ImmediateRender::lookupPipeline(VkPrimitiveTop
     if (wideLinesEnabled && !wideLineState)
         dynamicStates.push_back(VK_DYNAMIC_STATE_LINE_WIDTH);
 #ifdef VK_EXT_line_rasterization
-    if (stippledLinesEnabled && !stippledLineState)
+    if (stippledLinesEnabled && stippledLineState)
         dynamicStates.push_back(VK_DYNAMIC_STATE_LINE_STIPPLE_EXT);
 #endif
     // Create new or grab existing graphics pipeline
