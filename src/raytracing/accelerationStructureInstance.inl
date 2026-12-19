@@ -124,7 +124,7 @@ constexpr bool AccelerationStructureInstance::isForceNoOpaqueEnabled() const noe
 }
 
 #ifdef VK_KHR_opacity_micromap
-constexpr void AccelerationStructureInstance::setForceOpacityMicromap2StateEnabled(bool enable) noexcept
+constexpr void AccelerationStructureInstance::setForceOpacityMicromap2State(bool enable) noexcept
 {
     if (enable)
         flags |= VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_KHR;
@@ -132,7 +132,7 @@ constexpr void AccelerationStructureInstance::setForceOpacityMicromap2StateEnabl
         flags &= ~VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_KHR;
 }
 
-constexpr bool AccelerationStructureInstance::isForceOpacityMicromap2State() const noexcept
+constexpr bool AccelerationStructureInstance::isForceOpacityMicromap2StateEnabled() const noexcept
 {
     return flags & VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_KHR;
 }
