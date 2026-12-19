@@ -100,9 +100,14 @@ constexpr bool AccelerationStructureInstance::isFrontTriangleCcw() const noexcep
 constexpr void AccelerationStructureInstance::setForceOpaque(bool enable) noexcept
 {
     if (enable)
+    {
         flags |= VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR;
+        flags &= ~VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR;
+    }
     else
+    {
         flags &= ~VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR;
+    }
 }
 
 constexpr bool AccelerationStructureInstance::isForceOpaqueEnabled() const noexcept
@@ -113,9 +118,14 @@ constexpr bool AccelerationStructureInstance::isForceOpaqueEnabled() const noexc
 constexpr void AccelerationStructureInstance::setForceNoOpaque(bool enable) noexcept
 {
     if (enable)
+    {
+        flags &= ~VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR;
         flags |= VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR;
+    }
     else
+    {
         flags &= ~VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR;
+    }
 }
 
 constexpr bool AccelerationStructureInstance::isForceNoOpaqueEnabled() const noexcept
@@ -215,9 +225,14 @@ constexpr bool AccelerationStructureMatrixMotionInstance::isFrontTriangleCcw() c
 constexpr void AccelerationStructureMatrixMotionInstance::setForceOpaque(bool enable) noexcept
 {
     if (enable)
+    {
         flags |= VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR;
+        flags &= ~VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR;
+    }
     else
+    {
         flags &= ~VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR;
+    }
 }
 
 constexpr bool AccelerationStructureMatrixMotionInstance::isForceOpaqueEnabled() const noexcept
@@ -228,9 +243,14 @@ constexpr bool AccelerationStructureMatrixMotionInstance::isForceOpaqueEnabled()
 constexpr void AccelerationStructureMatrixMotionInstance::setForceNoOpaque(bool enable) noexcept
 {
     if (enable)
+    {
+        flags &= ~VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR;
         flags |= VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR;
+    }
     else
+    {
         flags &= ~VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR;
+    }
 }
 
 constexpr bool AccelerationStructureMatrixMotionInstance::isForceNoOpaqueEnabled() const noexcept
@@ -307,9 +327,14 @@ constexpr bool AccelerationStructureSRTMotionInstance::isFrontTriangleCcw() cons
 constexpr void AccelerationStructureSRTMotionInstance::setForceOpaque(bool enable) noexcept
 {
     if (enable)
+    {
         flags |= VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR;
+        flags &= ~VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR;
+    }
     else
+    {
         flags &= ~VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR;
+    }
 }
 
 constexpr bool AccelerationStructureSRTMotionInstance::isForceOpaqueEnabled() const noexcept
@@ -320,9 +345,14 @@ constexpr bool AccelerationStructureSRTMotionInstance::isForceOpaqueEnabled() co
 constexpr void AccelerationStructureSRTMotionInstance::setForceNoOpaque(bool enable) noexcept
 {
     if (enable)
+    {
+        flags &= ~VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR;
         flags |= VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR;
+    }
     else
+    {
         flags &= ~VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR;
+    }
 }
 
 constexpr bool AccelerationStructureSRTMotionInstance::isForceNoOpaqueEnabled() const noexcept
