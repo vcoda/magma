@@ -25,10 +25,19 @@ namespace magma
     struct TransformMatrix : VkTransformMatrixKHR
     {
         constexpr TransformMatrix() noexcept;
+        constexpr TransformMatrix(
+            float _00, float _01, float _02, float _03,
+            float _10, float _11, float _12, float _13,
+            float _20, float _21, float _22, float _23) noexcept;
         template<int M, int N>
-        constexpr TransformMatrix(const float (&mat)[M][N]) noexcept;
+        constexpr TransformMatrix(const float (&m)[M][N]) noexcept;
         template<class Matrix>
-        constexpr TransformMatrix(const Matrix& mat) noexcept;
+        constexpr TransformMatrix(const Matrix& m) noexcept;
+        constexpr TransformMatrix(float x, float y, float z) noexcept;
+        constexpr TransformMatrix(float scale, float x, float y, float z) noexcept;
+        constexpr TransformMatrix(float sx, float sy, float sz,
+            float x, float y, float z) noexcept;
+        constexpr TransformMatrix(const VkTransformMatrixKHR&) noexcept;
     };
 
     /* Acceleration structure instances can be built into top-level

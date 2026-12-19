@@ -2,38 +2,63 @@ namespace magma
 {
 #ifdef VK_KHR_acceleration_structure
 constexpr TransformMatrix::TransformMatrix() noexcept:
-    VkTransformMatrixKHR{
-        {   // identity
-            {1, 0, 0, 0},
-            {0, 1, 0, 0},
-            {0, 0, 1, 0}
-        }
-    }
+    TransformMatrix(
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 1, 0
+    )
+{}
+
+constexpr TransformMatrix::TransformMatrix(
+    float _00, float _01, float _02, float _03,
+    float _10, float _11, float _12, float _13,
+    float _20, float _21, float _22, float _23) noexcept:
+    VkTransformMatrixKHR{{
+        {_00, _01, _02, _03},
+        {_10, _11, _12, _13},
+        {_20, _21, _22, _23}
+    }}
 {}
 
 template<int M, int N>
-constexpr TransformMatrix::TransformMatrix(const float (&mat)[M][N]) noexcept
+constexpr TransformMatrix::TransformMatrix(const float (&m)[M][N]) noexcept:
+    TransformMatrix(
+        m[0][0], m[0][1], m[0][2], N >= 4 ? m[0][3] : 0.f,
+        m[1][0], m[1][1], m[1][2], N >= 4 ? m[1][3] : 0.f,
+        m[2][0], m[2][1], m[2][2], N >= 4 ? m[2][3] : 0.f
+    )
 {
-    static_assert(M <= 4, "the number of rows in the matrix is greater than 4");
-    static_assert(N <= 4, "the number of columns in the matrix is greater than 4");
-    for (int i = 0; i < std::min(M, 3); ++i)
-        for (int j = 0; j < N; ++j)
-            matrix[i][j] = mat[i][j];
-    if constexpr (N < 4)
-    {   // Zero translation in case of 3x3 matrix
-        matrix[0][3] = 0.f;
-        matrix[1][3] = 0.f;
-        matrix[2][3] = 0.f;
-    }
+    static_assert((M >= 3) && (N >= 3), "at least 3x3 matrix is expected");
 }
 
 template<class Matrix>
-constexpr TransformMatrix::TransformMatrix(const Matrix& mat) noexcept
-{
-    for (int i = 0; i < 3; ++i)
-        for (int j = 0; j < 4; ++j)
-            matrix[i][j] = mat[i][j];
-}
+constexpr TransformMatrix::TransformMatrix(const Matrix& m) noexcept:
+    TransformMatrix(
+        m[0][0], m[0][1], m[0][2], m[0][3],
+        m[1][0], m[1][1], m[1][2], m[1][3],
+        m[2][0], m[2][1], m[2][2], m[2][3]
+    )
+{}
+
+constexpr TransformMatrix::TransformMatrix(float x, float y, float z) noexcept:
+    TransformMatrix(1.f, x, y, z)
+{}
+
+constexpr TransformMatrix::TransformMatrix(float scale, float x, float y, float z) noexcept:
+    TransformMatrix(scale, scale, scale, x, y, z)
+{}
+
+constexpr TransformMatrix::TransformMatrix(float sx, float sy, float sz, float x, float y, float z) noexcept:
+    TransformMatrix(
+        sx, 0.f, 0.f, x,
+        0.f, sy, 0.f, y,
+        0.f, 0.f, sz, z
+    )
+{}
+
+constexpr TransformMatrix::TransformMatrix(const VkTransformMatrixKHR& m) noexcept:
+    VkTransformMatrixKHR{m}
+{}
 
 constexpr AccelerationStructureInstance::AccelerationStructureInstance() noexcept:
     VkAccelerationStructureInstanceKHR{
