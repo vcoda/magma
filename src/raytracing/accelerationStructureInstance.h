@@ -131,7 +131,7 @@ namespace magma
     #endif // VK_KHR_opacity_micromap
     };
 
-    struct AccelerationStructureMotionInstance : VkAccelerationStructureMotionInstanceNV
+    struct alignas(16) AccelerationStructureMotionInstance : VkAccelerationStructureMotionInstanceNV
     {
         constexpr AccelerationStructureMotionInstance() noexcept;
         constexpr AccelerationStructureMotionInstance(const VkAccelerationStructureInstanceKHR& instance,
@@ -140,8 +140,6 @@ namespace magma
             VkAccelerationStructureMotionInstanceFlagsNV flags = 0) noexcept;
         constexpr AccelerationStructureMotionInstance(const VkAccelerationStructureSRTMotionInstanceNV& instance,
             VkAccelerationStructureMotionInstanceFlagsNV flags = 0) noexcept;
-
-        const uint64_t padding = 0ull;
     };
 #endif // VK_NV_ray_tracing_motion_blur
 } // namespace magma
