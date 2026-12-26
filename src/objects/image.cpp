@@ -636,10 +636,15 @@ VkDeviceSize Image::estimateMemoryFootprint(VkImageType imageType, VkFormat form
         const VkDeviceSize horzBlocks = core::divideAndRoundUp(width, blockFootprint.first);
         const VkDeviceSize vertBlocks = core::divideAndRoundUp(height, blockFootprint.second);
         const VkDeviceSize rowPitch = horzBlocks * bytesPerElement;
-        const VkDeviceSize depthPitch = rowPitch * vertBlocks;
-        footprint += depthPitch * depth;
+        if (VK_IMAGE_TYPE_3D == imageType)
+            footprint += rowPitch * vertBlocks * depth;
+        else
+            footprint += rowPitch * vertBlocks;
         if ((1 == width) && (1 == height) && (1 == depth))
+        {
+            MAGMA_ASSERT(level + 1 == mipLevels);
             break;
+        }
         width = std::max(1u, width >> 1);
         height = std::max(1u, height >> 1);
         depth = std::max(1u, depth >> 1);
