@@ -29,7 +29,7 @@ void ShaderGroup::calculateStride(const VkPhysicalDeviceRayTracingPipelineProper
     for (auto const& [groupIndex, shaderRecord]: shaderRecords)
     {   // Find the largest aligned size of group handle + embedded data
         MAGMA_UNUSED(groupIndex);
-        MAGMA_ASSERT(groupIndex < indices.size());
+        MAGMA_ASSERT(std::find(indices.begin(), indices.end(), groupIndex) != indices.end());
         uint32_t dataSize = core::alignUp(
             properties.shaderGroupHandleSize + (uint32_t)shaderRecord.embedded.size(),
             properties.shaderGroupHandleAlignment);
@@ -47,7 +47,6 @@ std::vector<uint8_t> ShaderGroup::getBindingTableData(const std::vector<uint8_t>
 {
     std::vector<uint8_t> tableData(indices.size() * stride);
     uint8_t *data = tableData.data();
-    uint32_t recordIndex = 0;
     for (uint32_t groupIndex: indices)
     {   // Copy shader group handle
         const uint32_t offset = groupIndex * properties.shaderGroupHandleSize;
@@ -55,7 +54,7 @@ std::vector<uint8_t> ShaderGroup::getBindingTableData(const std::vector<uint8_t>
         MAGMA_ASSERT(offset + properties.shaderGroupHandleSize <= shaderGroupHandles.size());
         memcpy(data, shaderGroupHandles.data() + offset, properties.shaderGroupHandleSize);
         // Embedded data is indexed by SBT record index
-        auto it = shaderRecords.find(recordIndex);
+        auto it = shaderRecords.find(groupIndex);
         if (it != shaderRecords.end())
         {   // Copy embedded data
             const ShaderRecord& shaderRecord = it->second;
@@ -65,7 +64,6 @@ std::vector<uint8_t> ShaderGroup::getBindingTableData(const std::vector<uint8_t>
                 shaderRecord.embedded.size());
         }
         data += stride; // Next group
-        ++recordIndex;
     }
     return tableData;
 }
