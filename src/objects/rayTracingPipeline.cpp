@@ -1,6 +1,6 @@
 /*
 Magma - Abstraction layer over Khronos Vulkan API.
-Copyright (C) 2018-2025 Victor Coda.
+Copyright (C) 2018-2026 Victor Coda.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -49,10 +49,10 @@ RayTracingPipeline::RayTracingPipeline(std::shared_ptr<Device> device_, const st
     shaderGroups(shaderGroups_),
     maxRecursionDepth(maxRecursionDepth)
 {
-    auto dereferencedStages = stackalloc(VkPipelineShaderStageCreateInfo, shaderStages.size());
-    uint32_t stageCount = 0;
-    for (auto const& stage: shaderStages)
-        dereferencedStages[stageCount++] = stage;
+    std::vector<VkPipelineShaderStageCreateInfo> dereferencedStages;
+    dereferencedStages.reserve(shaderStages.size());
+    for (auto& stage: shaderStages)
+        dereferencedStages.push_back(stage);
     VkRayTracingPipelineCreateInfoKHR pipelineInfo;
     VkRayTracingPipelineInterfaceCreateInfoKHR pipelineInterfaceInfo = {};
     VkPipelineLibraryCreateInfoKHR pipelineLibraryInfo = {};
@@ -62,8 +62,8 @@ RayTracingPipeline::RayTracingPipeline(std::shared_ptr<Device> device_, const st
     pipelineInfo.flags = flags;
     if (basePipeline)
         pipelineInfo.flags |= VK_PIPELINE_CREATE_DERIVATIVE_BIT;
-    pipelineInfo.stageCount = stageCount;
-    pipelineInfo.pStages = dereferencedStages;
+    pipelineInfo.stageCount = core::countof(dereferencedStages);
+    pipelineInfo.pStages = dereferencedStages.data();
     pipelineInfo.groupCount = core::countof(shaderGroups);
     pipelineInfo.pGroups = shaderGroups.data();
     pipelineInfo.maxPipelineRayRecursionDepth = maxRecursionDepth;
