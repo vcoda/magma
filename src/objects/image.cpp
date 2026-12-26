@@ -624,7 +624,7 @@ VkDeviceSize Image::estimateMemoryFootprint(VkImageType imageType, VkFormat form
     MAGMA_ASSERT(arrayLayers);
     const Format imageFormat(format);
     MAGMA_ASSERT(!imageFormat.ycbcr());
-    const std::size_t bytesPerElement = imageFormat.size();
+    const std::size_t bytesPerBlock = imageFormat.size();
     const std::pair<uint32_t, uint32_t> blockFootprint = imageFormat.blockCompressed() ?
         imageFormat.blockFootprint() : std::make_pair(1u, 1u);
     uint32_t width = extent.width;
@@ -635,7 +635,7 @@ VkDeviceSize Image::estimateMemoryFootprint(VkImageType imageType, VkFormat form
     {
         const VkDeviceSize horzBlocks = core::divideAndRoundUp(width, blockFootprint.first);
         const VkDeviceSize vertBlocks = core::divideAndRoundUp(height, blockFootprint.second);
-        const VkDeviceSize rowPitch = horzBlocks * bytesPerElement;
+        const VkDeviceSize rowPitch = horzBlocks * bytesPerBlock;
         if (VK_IMAGE_TYPE_3D == imageType)
             footprint += rowPitch * vertBlocks * depth;
         else
