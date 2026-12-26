@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 */
 #pragma once
 #include "dstTransferBuffer.h"
+#include "commandBuffer.h"
 #include "../barriers/bufferMemoryBarrier.h"
 
 namespace magma
