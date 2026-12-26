@@ -1,6 +1,6 @@
 /*
 Magma - Abstraction layer over Khronos Vulkan API.
-Copyright (C) 2018-2025 Victor Coda.
+Copyright (C) 2018-2026 Victor Coda.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -33,6 +33,7 @@ SwapchainImage::SwapchainImage(VkImage handle, std::shared_ptr<Device> device, V
     chainIndex(static_cast<int32_t>(chainIndex))
 {
     Image::handle = handle;
+    postCreate(handle);
 }
 
 // Images can also be created by using vkCreateImage with VkImageSwapchainCreateInfoKHR
@@ -77,11 +78,13 @@ SwapchainImage::SwapchainImage(lent_ptr<const Swapchain> swapchain):
     imageSwapchainInfo.swapchain = *swapchain;
     const VkResult result = vkCreateImage(getNativeDevice(), &imageInfo, MAGMA_OPTIONAL(hostAllocator), &handle);
     MAGMA_HANDLE_RESULT(result, "failed to create swapchain image");
+    postCreate(handle);
 }
 #endif // VK_VERSION_1_1
 
 SwapchainImage::~SwapchainImage()
 {
+    preDestroy(handle);
     if (implementationControlled)
     {   // Image is a presentable image and it is controlled by the
         // implementation and is destroyed with vkDestroySwapchainKHR().
