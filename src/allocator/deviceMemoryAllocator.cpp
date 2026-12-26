@@ -1,6 +1,6 @@
 /*
 Magma - Abstraction layer over Khronos Vulkan API.
-Copyright (C) 2018-2025 Victor Coda.
+Copyright (C) 2018-2026 Victor Coda.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -49,7 +49,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 #endif // __clang__
 
 #define VMA_IMPLEMENTATION
-#define VMA_VULKAN_VERSION 1000000
+#define VMA_VULKAN_VERSION 1001000
 #define VMA_KHR_MAINTENANCE4 0
 #include "../third-party/VulkanMemoryAllocator/include/vk_mem_alloc.h"
 
