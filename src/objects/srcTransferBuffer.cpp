@@ -1,6 +1,6 @@
 /*
 Magma - Abstraction layer over Khronos Vulkan API.
-Copyright (C) 2018-2025 Victor Coda.
+Copyright (C) 2018-2026 Victor Coda.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -23,12 +23,17 @@ namespace magma
 {
 SrcTransferBuffer::SrcTransferBuffer(std::shared_ptr<Device> device, VkDeviceSize size,
     std::shared_ptr<Allocator> allocator /* nullptr */,
+    const void *initialData /* nullptr */,
     const Initializer& optional /* default */,
-    const Sharing& sharing /* default */):
+    const Sharing& sharing /* default */,
+    CopyMemoryFn copyMem /* nullptr */):
     Buffer(std::move(device), size,
         0, // flags
         VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
         VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
         optional, sharing, std::move(allocator))
-{}
+{
+    if (initialData)
+        hostCopy(initialData, size, 0, 0, VK_WHOLE_SIZE, std::move(copyMem));
+}
 } // namespace magma
