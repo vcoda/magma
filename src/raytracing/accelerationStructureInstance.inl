@@ -184,6 +184,47 @@ constexpr SRTData::SRTData() noexcept:
     }
 {}
 
+constexpr void SRTData::setScale(float scale) noexcept
+{
+    sx = sy = sz = scale;
+}
+
+constexpr void SRTData::setScale(float sx_, float sy_, float sz_) noexcept
+{
+    sx = sx_;
+    sy = sy_;
+    sz = sz_;
+}
+
+constexpr void SRTData::setShear(float a_, float b_, float c_) noexcept
+{
+    a = a_;
+    b = b_;
+    c = c_;
+}
+
+constexpr void SRTData::setPivot(float pvx_, float pvy_, float pvz_) noexcept
+{
+    pvx = pvx_;
+    pvy = pvy_;
+    pvz = pvz_;
+}
+
+constexpr void SRTData::setRotation(float qx_, float qy_, float qz_, float qw_) noexcept
+{
+    qx = qx_;
+    qy = qy_;
+    qz = qz_;
+    qw = qw_;
+}
+
+constexpr void SRTData::setTranslation(float tx_, float ty_, float tz_) noexcept
+{
+    tx = tx_;
+    ty = ty_;
+    tz = tz_;
+}
+
 constexpr AccelerationStructureMatrixMotionInstance::AccelerationStructureMatrixMotionInstance() noexcept:
     VkAccelerationStructureMatrixMotionInstanceNV{
         TransformMatrix(), // transformT0

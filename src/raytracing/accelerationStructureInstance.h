@@ -86,6 +86,12 @@ namespace magma
     struct SRTData : VkSRTDataNV
     {
         constexpr SRTData() noexcept;
+        constexpr void setScale(float scale) noexcept;
+        constexpr void setScale(float sx, float sy, float sz) noexcept;
+        constexpr void setShear(float a, float b, float c) noexcept;
+        constexpr void setPivot(float pvx, float pvy, float pvz) noexcept;
+        constexpr void setRotation(float qx, float qy, float qz, float qw) noexcept;
+        constexpr void setTranslation(float tx, float ty, float tz) noexcept;
     };
 
     /* Acceleration structure motion instances can be built into
