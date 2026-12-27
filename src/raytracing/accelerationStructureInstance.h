@@ -50,6 +50,10 @@ namespace magma
     struct AccelerationStructureInstance : VkAccelerationStructureInstanceKHR
     {
         constexpr AccelerationStructureInstance() noexcept;
+        void init(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure,
+            const TransformMatrix& xform,
+            uint32_t shaderBindingTableRecordOffset = 0,
+            uint32_t customIndex = 0) noexcept;
         constexpr void setTriangleFacingCull(bool enable) noexcept;
         constexpr bool isTriangleFacingCullEnabled() const noexcept;
         constexpr void setFrontTriangleCcw(bool counterclockwise) noexcept;
@@ -102,6 +106,11 @@ namespace magma
     struct AccelerationStructureMatrixMotionInstance : VkAccelerationStructureMatrixMotionInstanceNV
     {
         constexpr AccelerationStructureMatrixMotionInstance() noexcept;
+        void init(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure,
+            const TransformMatrix& t0,
+            const TransformMatrix& t1,
+            uint32_t shaderBindingTableRecordOffset = 0,
+            uint32_t customIndex = 0) noexcept;
         constexpr void setTriangleFacingCull(bool enable) noexcept;
         constexpr bool isTriangleFacingCullEnabled() const noexcept;
         constexpr void setFrontTriangleCcw(bool counterclockwise) noexcept;
@@ -121,6 +130,11 @@ namespace magma
     struct AccelerationStructureSRTMotionInstance : VkAccelerationStructureSRTMotionInstanceNV
     {
         constexpr AccelerationStructureSRTMotionInstance() noexcept;
+        void init(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure,
+            const SRTData& t0,
+            const SRTData& t1,
+            uint32_t shaderBindingTableRecordOffset = 0,
+            uint32_t customIndex = 0) noexcept;
         constexpr void setTriangleFacingCull(bool enable) noexcept;
         constexpr bool isTriangleFacingCullEnabled() const noexcept;
         constexpr void setFrontTriangleCcw(bool counterclockwise) noexcept;

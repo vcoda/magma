@@ -71,6 +71,18 @@ constexpr AccelerationStructureInstance::AccelerationStructureInstance() noexcep
     }
 {}
 
+inline void AccelerationStructureInstance::init(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure,
+    const TransformMatrix& xform, uint32_t shaderBindingTableRecordOffset /* 0 */,
+    uint32_t customIndex /* 0 */) noexcept
+{
+    MAGMA_ASSERT(customIndex <= 0xFFFFFF);
+    MAGMA_ASSERT(shaderBindingTableRecordOffset <= 0xFFFFFF);
+    transform = xform;
+    instanceCustomIndex = (customIndex & 0xFFFFFF);
+    instanceShaderBindingTableRecordOffset = (shaderBindingTableRecordOffset & 0xFFFFFF);
+    accelerationStructureReference = accelerationStructure->getReference();
+}
+
 constexpr void AccelerationStructureInstance::setTriangleFacingCull(bool enable) noexcept
 {
     if (!enable)
@@ -237,6 +249,19 @@ constexpr AccelerationStructureMatrixMotionInstance::AccelerationStructureMatrix
     }
 {}
 
+inline void AccelerationStructureMatrixMotionInstance::init(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure,
+    const TransformMatrix& t0, const TransformMatrix& t1, uint32_t shaderBindingTableRecordOffset /* 0 */,
+    uint32_t customIndex /* 0 */) noexcept
+{
+    MAGMA_ASSERT(customIndex <= 0xFFFFFF);
+    MAGMA_ASSERT(shaderBindingTableRecordOffset <= 0xFFFFFF);
+    transformT0 = t0;
+    transformT1 = t1;
+    instanceCustomIndex = (customIndex & 0xFFFFFF);
+    instanceShaderBindingTableRecordOffset = (shaderBindingTableRecordOffset & 0xFFFFFF);
+    accelerationStructureReference = accelerationStructure->getReference();
+}
+
 constexpr void AccelerationStructureMatrixMotionInstance::setTriangleFacingCull(bool enable) noexcept
 {
     if (!enable)
@@ -338,6 +363,19 @@ constexpr AccelerationStructureSRTMotionInstance::AccelerationStructureSRTMotion
         0ull // accelerationStructureReference
     }
 {}
+
+inline void AccelerationStructureSRTMotionInstance::init(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure,
+    const SRTData& t0, const SRTData& t1, uint32_t shaderBindingTableRecordOffset /* 0 */,
+    uint32_t customIndex /* 0 */) noexcept
+{
+    MAGMA_ASSERT(customIndex <= 0xFFFFFF);
+    MAGMA_ASSERT(shaderBindingTableRecordOffset <= 0xFFFFFF);
+    transformT0 = t0;
+    transformT1 = t1;
+    instanceCustomIndex = (customIndex & 0xFFFFFF);
+    instanceShaderBindingTableRecordOffset = (shaderBindingTableRecordOffset & 0xFFFFFF);
+    accelerationStructureReference = accelerationStructure->getReference();
+}
 
 constexpr void AccelerationStructureSRTMotionInstance::setTriangleFacingCull(bool enable) noexcept
 {
