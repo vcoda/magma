@@ -33,10 +33,11 @@ namespace magma
         constexpr TransformMatrix(const float (&m)[M][N]) noexcept;
         template<class Matrix>
         constexpr TransformMatrix(const Matrix& m) noexcept;
-        constexpr TransformMatrix(float x, float y, float z) noexcept;
-        constexpr TransformMatrix(float scale, float x, float y, float z) noexcept;
-        constexpr TransformMatrix(float sx, float sy, float sz,
-            float x, float y, float z) noexcept;
+        constexpr TransformMatrix(float tx, float ty, float tz) noexcept;
+        constexpr TransformMatrix(float s, float tx, float ty, float tz) noexcept;
+        constexpr TransformMatrix(
+            float sx, float sy, float sz,
+            float tx, float ty, float tz) noexcept;
         constexpr TransformMatrix(const VkTransformMatrixKHR&) noexcept;
     };
 

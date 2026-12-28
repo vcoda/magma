@@ -40,19 +40,19 @@ constexpr TransformMatrix::TransformMatrix(const Matrix& m) noexcept:
     )
 {}
 
-constexpr TransformMatrix::TransformMatrix(float x, float y, float z) noexcept:
-    TransformMatrix(1.f, x, y, z)
+constexpr TransformMatrix::TransformMatrix(float tx, float ty, float tz) noexcept:
+    TransformMatrix(1.f, tx, ty, tz)
 {}
 
-constexpr TransformMatrix::TransformMatrix(float scale, float x, float y, float z) noexcept:
-    TransformMatrix(scale, scale, scale, x, y, z)
+constexpr TransformMatrix::TransformMatrix(float s, float tx, float ty, float tz) noexcept:
+    TransformMatrix(s, s, s, tx, ty, tz)
 {}
 
-constexpr TransformMatrix::TransformMatrix(float sx, float sy, float sz, float x, float y, float z) noexcept:
+constexpr TransformMatrix::TransformMatrix(float sx, float sy, float sz, float tx, float ty, float tz) noexcept:
     TransformMatrix(
-        sx, 0.f, 0.f, x,
-        0.f, sy, 0.f, y,
-        0.f, 0.f, sz, z
+        sx, 0.f, 0.f, tx,
+        0.f, sy, 0.f, ty,
+        0.f, 0.f, sz, tz
     )
 {}
 
