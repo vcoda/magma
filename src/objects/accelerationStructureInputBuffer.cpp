@@ -1,6 +1,6 @@
 /*
 Magma - Abstraction layer over Khronos Vulkan API.
-Copyright (C) 2018-2025 Victor Coda.
+Copyright (C) 2018-2027 Victor Coda.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -25,7 +25,9 @@ namespace magma
 {
 #ifdef VK_KHR_acceleration_structure
 AccelerationStructureInputBuffer::AccelerationStructureInputBuffer(std::shared_ptr<Device> device, VkDeviceSize size,
-    const Initializer& optional, const Sharing& sharing, std::shared_ptr<Allocator> allocator):
+    std::shared_ptr<Allocator> allocator /* nullptr */,
+    const Initializer& optional /* default */,
+    const Sharing& sharing /* default */):
     Buffer(std::move(device), size, 0, // flags
         VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR |
         VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT_KHR |
@@ -39,7 +41,7 @@ AccelerationStructureInputBuffer::AccelerationStructureInputBuffer(lent_ptr<Comm
     const Initializer& optional /* default */,
     const Sharing& sharing /* default */,
     CopyMemoryFn copyMem /* nullptr */):
-    AccelerationStructureInputBuffer(cmdBuffer->getDevice(), size, optional, sharing, allocator)
+    AccelerationStructureInputBuffer(cmdBuffer->getDevice(), size, allocator, optional, sharing)
 {
     stagingCopy(std::move(cmdBuffer), data, size, 0, 0, VK_WHOLE_SIZE,
         std::move(allocator), std::move(copyMem));
@@ -52,8 +54,8 @@ AccelerationStructureInputBuffer::AccelerationStructureInputBuffer(lent_ptr<Comm
     const Initializer& optional /* default */,
     const Sharing& sharing /* default */):
     AccelerationStructureInputBuffer(cmdBuffer->getDevice(),
-        size ? size : srcBuffer->getSize(),
-        optional, sharing, std::move(allocator))
+        size ? size : srcBuffer->getSize(), std::move(allocator),
+        optional, sharing)
 {
     transferCopy(std::move(cmdBuffer), std::move(srcBuffer), srcOffset, 0, VK_WHOLE_SIZE);
 }

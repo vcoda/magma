@@ -7,7 +7,7 @@ inline AccelerationStructureInstanceBuffer<Instance>::AccelerationStructureInsta
     const Initializer& optional /* default */,
     const Sharing& sharing /* default */):
     AccelerationStructureInputBuffer(std::move(device_), sizeof(Instance) * instanceCount,
-        optional, sharing, allocator),
+        allocator, optional, sharing),
     instanceCount(instanceCount),
     first(std::numeric_limits<uint32_t>::max()),
     last(std::numeric_limits<uint32_t>::min())
