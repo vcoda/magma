@@ -1,6 +1,6 @@
 /*
 Magma - Abstraction layer over Khronos Vulkan API.
-Copyright (C) 2018-2025 Victor Coda.
+Copyright (C) 2018-2027 Victor Coda.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -587,6 +587,21 @@ void CommandBuffer::beginDeviceGroupRenderPass(uint32_t deviceMask, lent_ptr<con
 
 #ifdef VK_KHR_acceleration_structure
 void CommandBuffer::buildAccelerationStructure(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure,
+    const AccelerationStructureGeometry& geometry, lent_ptr<Buffer> scratchBuffer) const noexcept
+{
+    MAGMA_ASSERT(extensions.KHR_acceleration_structure);
+    if (extensions.KHR_acceleration_structure)
+    {
+        const VkAccelerationStructureGeometryKHR *geometries[] = {&geometry};
+        const VkAccelerationStructureBuildRangeInfoKHR buildRange{geometry.primitiveCount, 0, 0, 0};
+        leanCmd.buildAccelerationStructure(accelerationStructure.get(), 1, geometries, &buildRange, scratchBuffer.get());
+        MAGMA_CHECKPOINT(VK_PIPELINE_STAGE_ACCELERATION_STRUCTURE_BUILD_BIT_KHR);
+        MAGMA_INUSE(accelerationStructure);
+        MAGMA_INUSE(scratchBuffer);
+    }
+}
+
+void CommandBuffer::buildAccelerationStructure(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure,
     const std::list<AccelerationStructureGeometry>& geometries, lent_ptr<Buffer> scratchBuffer) const noexcept
 {
     MAGMA_ASSERT(extensions.KHR_acceleration_structure);
@@ -621,6 +636,21 @@ void CommandBuffer::buildAccelerationStructure(lent_ptr<BottomLevelAccelerationS
         for (auto const& geometry: geometries)
             geometryPointers[i++] = &geometry;
         leanCmd.buildAccelerationStructure(accelerationStructure.get(), geometryCount, geometryPointers, buildRanges.data(), scratchBuffer.get());
+        MAGMA_CHECKPOINT(VK_PIPELINE_STAGE_ACCELERATION_STRUCTURE_BUILD_BIT_KHR);
+        MAGMA_INUSE(accelerationStructure);
+        MAGMA_INUSE(scratchBuffer);
+    }
+}
+
+void CommandBuffer::updateAccelerationStructure(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure,
+    const AccelerationStructureGeometry& geometry, lent_ptr<Buffer> scratchBuffer) const noexcept
+{
+    MAGMA_ASSERT(extensions.KHR_acceleration_structure);
+    if (extensions.KHR_acceleration_structure)
+    {
+        const VkAccelerationStructureGeometryKHR *geometries[] = {&geometry};
+        const VkAccelerationStructureBuildRangeInfoKHR buildRange{geometry.primitiveCount, 0, 0, 0};
+        leanCmd.updateAccelerationStructure(accelerationStructure.get(), 1, geometries, &buildRange, scratchBuffer.get());
         MAGMA_CHECKPOINT(VK_PIPELINE_STAGE_ACCELERATION_STRUCTURE_BUILD_BIT_KHR);
         MAGMA_INUSE(accelerationStructure);
         MAGMA_INUSE(scratchBuffer);

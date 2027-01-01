@@ -1,6 +1,6 @@
 /*
 Magma - Abstraction layer over Khronos Vulkan API.
-Copyright (C) 2018-2025 Victor Coda.
+Copyright (C) 2018-2027 Victor Coda.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -242,10 +242,14 @@ namespace magma
     #endif // VK_KHR_imageless_framebuffer
 
     #ifdef VK_KHR_acceleration_structure
+        void buildAccelerationStructure(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure, const AccelerationStructureGeometry& geometry,
+            lent_ptr<Buffer> scratchBuffer) const noexcept;
         void buildAccelerationStructure(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure, const std::list<AccelerationStructureGeometry>& geometries,
             lent_ptr<Buffer> scratchBuffer) const noexcept;
         void buildAccelerationStructure(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure, const std::list<AccelerationStructureGeometry>& geometries,
             const std::vector<VkAccelerationStructureBuildRangeInfoKHR>& buildRanges, lent_ptr<Buffer> scratchBuffer) const noexcept;
+        void updateAccelerationStructure(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure, const AccelerationStructureGeometry& geometry,
+            lent_ptr<Buffer> scratchBuffer) const noexcept;
         void updateAccelerationStructure(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure, const std::list<AccelerationStructureGeometry>& geometries,
             lent_ptr<Buffer> scratchBuffer) const noexcept;
         void updateAccelerationStructure(lent_ptr<BottomLevelAccelerationStructure> accelerationStructure, const std::list<AccelerationStructureGeometry>& geometries,
