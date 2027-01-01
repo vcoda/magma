@@ -1,6 +1,6 @@
 /*
 Magma - Abstraction layer over Khronos Vulkan API.
-Copyright (C) 2018-2025 Victor Coda.
+Copyright (C) 2018-2027 Victor Coda.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -27,6 +27,17 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 namespace magma
 {
 #ifdef VK_KHR_acceleration_structure
+BottomLevelAccelerationStructure::BottomLevelAccelerationStructure(std::shared_ptr<Device> device,
+    const AccelerationStructureGeometry& geometry,
+    VkAccelerationStructureBuildTypeKHR buildType, VkBuildAccelerationStructureFlagsKHR buildFlags,
+    std::shared_ptr<Allocator> allocator /* nullptr */,
+    VkAccelerationStructureCreateFlagsKHR flags /* 0 */,
+    const Sharing& sharing /* default */,
+    const StructureChain& extendedInfo /* default */):
+    AccelerationStructure(std::move(device), VK_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR,
+        flags, buildType, buildFlags, geometry, std::move(allocator), sharing, extendedInfo)
+{}
+
 BottomLevelAccelerationStructure::BottomLevelAccelerationStructure(std::shared_ptr<Device> device,
     const std::list<AccelerationStructureGeometry>& geometries,
     VkAccelerationStructureBuildTypeKHR buildType, VkBuildAccelerationStructureFlagsKHR buildFlags,

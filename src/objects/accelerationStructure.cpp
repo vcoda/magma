@@ -1,6 +1,6 @@
 /*
 Magma - Abstraction layer over Khronos Vulkan API.
-Copyright (C) 2018-2025 Victor Coda.
+Copyright (C) 2018-2027 Victor Coda.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -29,6 +29,55 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 namespace magma
 {
 #ifdef VK_KHR_acceleration_structure
+AccelerationStructure::AccelerationStructure(std::shared_ptr<Device> device, VkAccelerationStructureTypeKHR structureType,
+    VkAccelerationStructureCreateFlagsKHR flags, VkAccelerationStructureBuildTypeKHR buildType,
+    VkBuildAccelerationStructureFlagsKHR buildFlags, const AccelerationStructureGeometry& geometry,
+    std::shared_ptr<Allocator> allocator, const Sharing& sharing, const StructureChain& extendedInfo):
+    NonDispatchable<VkAccelerationStructureKHR>(VK_OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR, device, MAGMA_HOST_ALLOCATOR(allocator)),
+    Resource(0, sharing),
+    structureType(structureType),
+    flags(flags),
+    buildType(buildType),
+    buildFlags(buildFlags),
+    geometryCount(1),
+    buildScratchSize(0ull),
+    updateScratchSize(0ull)
+{
+    VkAccelerationStructureBuildGeometryInfoKHR buildGeometryInfo;
+    buildGeometryInfo.sType = VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR;
+    buildGeometryInfo.pNext = nullptr;
+    buildGeometryInfo.type = structureType;
+    buildGeometryInfo.flags = buildFlags;
+    buildGeometryInfo.mode = VK_BUILD_ACCELERATION_STRUCTURE_MODE_BUILD_KHR;
+    buildGeometryInfo.srcAccelerationStructure = VK_NULL_HANDLE;
+    buildGeometryInfo.dstAccelerationStructure = VK_NULL_HANDLE;
+    buildGeometryInfo.geometryCount = 1;
+    buildGeometryInfo.pGeometries = &geometry;
+    buildGeometryInfo.ppGeometries = nullptr;
+    buildGeometryInfo.scratchData.hostAddress = nullptr;
+    VkAccelerationStructureBuildSizesInfoKHR buildSizesInfo = {VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR};
+    MAGMA_REQUIRED_DEVICE_EXTENSION(vkGetAccelerationStructureBuildSizesKHR, VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME);
+    vkGetAccelerationStructureBuildSizesKHR(getNativeDevice(), buildType, &buildGeometryInfo, &geometry.primitiveCount, &buildSizesInfo);
+    buffer = std::make_unique<AccelerationStructureStorageBuffer>(std::move(device),
+        buildSizesInfo.accelerationStructureSize, buildType, std::move(allocator), Buffer::Initializer(), sharing);
+    VkAccelerationStructureCreateInfoKHR accelerationStructureInfo;
+    accelerationStructureInfo.sType = VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_CREATE_INFO_KHR;
+    accelerationStructureInfo.pNext = extendedInfo.headNode();
+    accelerationStructureInfo.createFlags = flags;
+    accelerationStructureInfo.buffer = *buffer;
+    accelerationStructureInfo.offset = 0ull;
+    accelerationStructureInfo.size = buildSizesInfo.accelerationStructureSize;
+    accelerationStructureInfo.type = structureType;
+    accelerationStructureInfo.deviceAddress = MAGMA_NULL;
+    MAGMA_REQUIRED_DEVICE_EXTENSION(vkCreateAccelerationStructureKHR, VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME);
+    const VkResult result = vkCreateAccelerationStructureKHR(getNativeDevice(), &accelerationStructureInfo,
+        MAGMA_OPTIONAL(hostAllocator), &handle);
+    MAGMA_HANDLE_RESULT(result, "failed to create acceleration structure");
+    size = buildSizesInfo.accelerationStructureSize;
+    buildScratchSize = buildSizesInfo.buildScratchSize;
+    updateScratchSize = buildSizesInfo.updateScratchSize;
+}
+
 AccelerationStructure::AccelerationStructure(std::shared_ptr<Device> device, VkAccelerationStructureTypeKHR structureType,
     VkAccelerationStructureCreateFlagsKHR flags, VkAccelerationStructureBuildTypeKHR buildType,
     VkBuildAccelerationStructureFlagsKHR buildFlags, const std::list<AccelerationStructureGeometry>& geometries,
@@ -66,7 +115,6 @@ AccelerationStructure::AccelerationStructure(std::shared_ptr<Device> device, VkA
     VkAccelerationStructureBuildSizesInfoKHR buildSizesInfo = {VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR};
     MAGMA_REQUIRED_DEVICE_EXTENSION(vkGetAccelerationStructureBuildSizesKHR, VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME);
     vkGetAccelerationStructureBuildSizesKHR(getNativeDevice(), buildType, &buildGeometryInfo, maxPrimitiveCounts, &buildSizesInfo);
-    // Allocate buffer where the acceleration structure will be stored
     buffer = std::make_unique<AccelerationStructureStorageBuffer>(std::move(device),
         buildSizesInfo.accelerationStructureSize, buildType, std::move(allocator), Buffer::Initializer(), sharing);
     VkAccelerationStructureCreateInfoKHR accelerationStructureInfo;
